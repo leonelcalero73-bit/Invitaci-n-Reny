@@ -334,6 +334,42 @@
       font-weight: 600;
     }
 
+    .parents-panel {
+      background: var(--soft);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 26px 20px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .parents-names {
+      font-size: 1.45rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.45;
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .parents-amp {
+      display: block;
+      font-family: var(--font-script);
+      font-size: 2.1rem;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.1;
+      margin: 4px 0;
+    }
+
+    .parents-sub {
+      font-size: 1.08rem;
+      font-style: italic;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 0;
+    }
+
     .btns {
       display: flex;
       flex-wrap: wrap;
@@ -708,7 +744,25 @@
       </div>
     </section>
 
-    <!-- 3. FECHA, HORA Y SALÓN + FOTO DEL SALÓN + PRIMER MENSAJE SEPARADO -->
+    <!-- 3. SECCIÓN DEDICADA A LOS PADRES -->
+    <section class="card reveal">
+      <div class="card-body">
+        <h2>Mis padres</h2>
+        <p>
+          Con amor, gratitud y bendición, celebramos este día acompañados de quienes han guiado cada paso de Renata:
+        </p>
+        <div class="parents-panel">
+          <p class="parents-names">
+            Israel Calero
+            <span class="parents-amp" aria-hidden="true">&amp;</span>
+            Lucía Calderas
+          </p>
+          <p class="parents-sub">Padres de la festejada</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. FECHA, HORA Y SALÓN + FOTO DEL SALÓN -->
     <section class="card always-show">
       <div class="card-body">
         <h2>Fecha, hora y recepción</h2>
@@ -750,7 +804,7 @@
         <div class="btns">
           <a
             class="btn btn-primary"
-            href="https://www.google.com/maps/search/?api=1&query=Salon+Kristal+Ecatepec+de+Morelos"
+            href="https://maps.app.goo.gl/gwPofTqjeVPicULL6?g_st=ac"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -761,42 +815,27 @@
             Ver ubicación en Google Maps
           </a>
         </div>
-
-        <div class="standalone-note">
-          <div class="note-badge" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-            </svg>
-          </div>
-          <div class="note-copy">
-            <span class="note-tag">Recepción</span>
-            <p>
-              Con mucho cariño, les compartimos que la recepción será solo para adultos. Agradecemos su comprensión.
-            </p>
-          </div>
-        </div>
       </div>
     </section>
 
-    <!-- 4. CÓDIGO DE VESTIMENTA CON LOGOS DE TRAJE Y VESTIDO -->
+    <!-- 5. CÓDIGO DE VESTIMENTA -->
     <section class="card reveal">
       <div class="card-body">
         <h2>Código de vestimenta</h2>
         <p>
-          Para conservar la elegancia y el estilo de la noche, agradecemos que todos los asistentes porten <strong>etiqueta formal</strong> siguiendo estas indicaciones:
+          Para conservar la elegancia y el estilo de la noche, agradecemos que todos los asistentes acudan con <strong>vestimenta formal</strong> siguiendo estas indicaciones:
         </p>
 
         <div class="dress-grid">
           <div class="dress-item">
             <div class="dress-icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 3l6 4 6-4 3 4-2 14H5L3 7l3-4z"></path>
-                <path d="M12 7v14"></path>
-                <path d="M9 5l3 5 3-5"></path>
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
               </svg>
             </div>
-            <div class="dress-title">Caballeros</div>
-            <p class="dress-desc">Traje formal completo acorde a la ocasión.</p>
+            <div class="dress-title">Hombres</div>
+            <p class="dress-desc">Vestimenta formal acorde a la ocasión.</p>
           </div>
 
           <div class="dress-item">
@@ -807,14 +846,14 @@
                 <path d="M8 11h8"></path>
               </svg>
             </div>
-            <div class="dress-title">Damas</div>
-            <p class="dress-desc">Vestido formal; por favor evitar el color negro.</p>
+            <div class="dress-title">Mujeres</div>
+            <p class="dress-desc">Vestimenta formal; por favor evitar el color negro.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 5. MESA DE REGALOS -->
+    <!-- 6. MESA DE REGALOS -->
     <section class="card reveal">
       <div class="card-body">
         <h2>Mesa de regalos</h2>
@@ -840,7 +879,7 @@
       </div>
     </section>
 
-    <!-- 6. CONFIRMACIÓN POR WHATSAPP + SEGUNDO MENSAJE EN SU PROPIO RECUADRO -->
+    <!-- 7. CONFIRMACIÓN POR WHATSAPP + ÚNICO AVISO DE SOLO ADULTOS -->
     <section class="card reveal">
       <div class="card-body">
         <h2>Confirmación de asistencia</h2>
@@ -894,7 +933,7 @@
       </div>
     </section>
 
-    <!-- 7. GALERÍA CON LAS 4 FOTOS DE GALERÍA EN SU PROPIO RECUADRO -->
+    <!-- 8. GALERÍA CON LAS 4 FOTOS DE GALERÍA EN SU PROPIO RECUADRO -->
     <section class="card reveal">
       <div class="card-body">
         <h2>Galería</h2>
