@@ -43,7 +43,6 @@
       overflow-x: hidden;
     }
 
-    /* Indicador superior de progreso al deslizar */
     .scroll-track {
       position: fixed;
       top: 0;
@@ -68,17 +67,16 @@
       padding: 34px 16px;
     }
 
-    /* Animación al deslizar */
     .reveal {
       opacity: 0;
-      transform: translateY(34px);
+      transform: translateY(28px);
       transition:
-        opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
-        transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
-      will-change: transform, opacity;
+        opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .reveal.visible {
+    .reveal.visible,
+    .card.always-show {
       opacity: 1;
       transform: translateY(0);
     }
@@ -129,13 +127,13 @@
       z-index: 2;
     }
 
-    /* Marcos fotográficos sin recortar cara ni cuerpo */
     .photo-box {
       position: relative;
       overflow: hidden;
       background: #f5f4f1;
       border-bottom: 1px solid var(--line);
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 14px;
@@ -146,7 +144,6 @@
       border-radius: 16px;
       margin-top: 20px;
       margin-bottom: 20px;
-      border-bottom: 1px solid var(--line);
     }
 
     .photo-box::before {
@@ -175,7 +172,7 @@
       object-position: center top;
       display: block;
       border-radius: 10px;
-      transform: translateY(calc((var(--scroll-p) - 0.5) * -14px));
+      transform: translateY(calc((var(--scroll-p) - 0.5) * -12px));
       transition: transform 0.12s linear;
     }
 
@@ -226,7 +223,6 @@
       margin: 0 auto 26px;
     }
 
-    /* Cronómetro */
     .countdown-box {
       background: var(--soft);
       border: 1px solid var(--line);
@@ -284,7 +280,6 @@
       margin-top: 4px;
     }
 
-    /* Reproductor limpio */
     .music-box {
       padding: 18px;
       background: var(--soft);
@@ -311,7 +306,6 @@
       filter: grayscale(1);
     }
 
-    /* Títulos de sección */
     h2 {
       font-family: var(--font-script);
       font-size: clamp(2.45rem, 8vw, 3.15rem);
@@ -340,7 +334,6 @@
       font-weight: 600;
     }
 
-    /* Botones con tipografía editorial */
     .btns {
       display: flex;
       flex-wrap: wrap;
@@ -393,12 +386,6 @@
       color: #ffffff;
     }
 
-    .btn-outline {
-      background: var(--paper);
-      color: var(--ink);
-    }
-
-    /* Recuadros de datos */
     .event-meta {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -442,7 +429,6 @@
       margin-top: 4px;
     }
 
-    /* Recuadros independientes para cada mensaje especial */
     .standalone-note {
       margin-top: 22px;
       background: var(--soft);
@@ -496,7 +482,6 @@
       text-align: justify;
     }
 
-    /* Código de vestimenta con logos traje y vestido */
     .dress-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -552,7 +537,6 @@
       line-height: 1.5;
     }
 
-    /* Formulario WhatsApp */
     .rsvp-form {
       background: var(--soft);
       border: 1px solid var(--line);
@@ -582,7 +566,6 @@
       font-size: 1.1rem;
     }
 
-    /* Galería con cada foto en su propio recuadro sin recortes */
     .gallery-list {
       display: grid;
       grid-template-columns: 1fr;
@@ -596,6 +579,7 @@
       border-radius: 16px;
       padding: 14px;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -638,15 +622,13 @@
   </div>
 
   <main class="wrap">
-    <!-- 1. PORTADA CON VESTIDO -->
-    <section class="card reveal visible">
+    <section class="card always-show">
       <div class="photo-box">
         <img
           class="photo-full"
           src="vestido.png"
           alt=""
-          data-fallbacks="vestido.jpg,vestido.webp,vestido.jpeg"
-          onerror="intentarSiguienteImagen(this)"
+          onerror="this.parentElement.style.display='none'"
         />
       </div>
       <div class="card-body">
@@ -694,7 +676,7 @@
             </svg>
             <span>Lana Del Rey — Pretty When You Cry</span>
           </div>
-          <audio id="playerAudio" autoplay preload="auto" controls>
+          <audio id="playerAudio" autoplay playsinline preload="auto" controls>
             <source
               src="https://github.com/leonelcalero73-bit/audio-reny/raw/refs/heads/main/Pretty%20When%20You%20Cry.mp3"
               type="audio/mpeg"
@@ -704,7 +686,6 @@
       </div>
     </section>
 
-    <!-- 2. RETRATO PRINCIPAL EN SU PROPIO RECUADRO -->
     <section class="card reveal">
       <div class="card-body">
         <h2>Una noche inolvidable</h2>
@@ -716,8 +697,7 @@
             class="photo-full"
             src="renata-portada.png"
             alt=""
-            data-fallbacks="renata-portada.jpg,renata-portada.webp,renata-portada.jpeg"
-            onerror="intentarSiguienteImagen(this)"
+            onerror="this.parentElement.style.display='none'"
           />
         </div>
         <p>
@@ -726,8 +706,7 @@
       </div>
     </section>
 
-    <!-- 3. FECHA, HORA Y SALÓN + PRIMER MENSAJE SEPARADO -->
-    <section class="card reveal">
+    <section class="card always-show">
       <div class="card-body">
         <h2>Fecha, hora y recepción</h2>
         <p>
@@ -761,8 +740,6 @@
             class="photo-full"
             src="salon.webp"
             alt=""
-            data-fallbacks="salon.png,salon.jpg,salon.jpeg"
-            onerror="intentarSiguienteImagen(this)"
           />
         </div>
 
@@ -797,7 +774,6 @@
       </div>
     </section>
 
-    <!-- 4. CÓDIGO DE VESTIMENTA CON LOGOS DE TRAJE Y VESTIDO -->
     <section class="card reveal">
       <div class="card-body">
         <h2>Código de vestimenta</h2>
@@ -833,7 +809,6 @@
       </div>
     </section>
 
-    <!-- 5. MESA DE REGALOS -->
     <section class="card reveal">
       <div class="card-body">
         <h2>Mesa de regalos</h2>
@@ -859,7 +834,6 @@
       </div>
     </section>
 
-    <!-- 6. CONFIRMACIÓN POR WHATSAPP + SEGUNDO MENSAJE EN SU PROPIO RECUADRO -->
     <section class="card reveal">
       <div class="card-body">
         <h2>Confirmación de asistencia</h2>
@@ -913,42 +887,21 @@
       </div>
     </section>
 
-    <!-- 7. GALERÍA CON LAS 4 FOTOS DE GALERÍA EN SU PROPIO RECUADRO -->
     <section class="card reveal">
       <div class="card-body">
         <h2>Galería</h2>
         <div class="gallery-list">
           <div class="gallery-card">
-            <img
-              src="galeria-1.png"
-              alt=""
-              data-fallbacks="galeria-1.jpg,galeria-1.webp,galeria-1.jpeg"
-              onerror="intentarSiguienteImagen(this)"
-            />
+            <img src="galeria-1.png" alt="" onerror="this.parentElement.style.display='none'" />
           </div>
           <div class="gallery-card">
-            <img
-              src="galeria-2.png"
-              alt=""
-              data-fallbacks="galeria-2.jpg,galeria-2.webp,galeria-2.jpeg"
-              onerror="intentarSiguienteImagen(this)"
-            />
+            <img src="galeria-2.png" alt="" onerror="this.parentElement.style.display='none'" />
           </div>
           <div class="gallery-card">
-            <img
-              src="galeria-3.jpg"
-              alt=""
-              data-fallbacks="galeria-3.png,galeria-3.webp,galeria-3.jpeg"
-              onerror="intentarSiguienteImagen(this)"
-            />
+            <img src="galeria-3.jpg" alt="" onerror="this.parentElement.style.display='none'" />
           </div>
           <div class="gallery-card">
-            <img
-              src="galeria-4.png"
-              alt=""
-              data-fallbacks="galeria-4.jpg,galeria-4.webp,galeria-4.jpeg"
-              onerror="intentarSiguienteImagen(this)"
-            />
+            <img src="galeria-4.png" alt="" onerror="this.parentElement.style.display='none'" />
           </div>
         </div>
       </div>
@@ -960,23 +913,6 @@
     const TELEFONO_CONFIRMACION = "525588001157";
     const FECHA_EVENTO = new Date("2027-02-27T20:00:00-06:00").getTime();
 
-    // Respaldo de extensión para imágenes si en el repositorio tienen otra terminación
-    function intentarSiguienteImagen(img) {
-      const lista = (img.dataset.fallbacks || "")
-        .split(",")
-        .map((s) => s.trim())
-        .filter(Boolean);
-      const idx = Number(img.dataset.fallbackIdx || 0);
-      if (idx < lista.length) {
-        img.dataset.fallbackIdx = String(idx + 1);
-        img.src = lista[idx];
-      } else {
-        const cont = img.closest(".photo-box, .gallery-card");
-        if (cont) cont.style.display = "none";
-      }
-    }
-
-    // Progreso y movimiento sutil vinculado al desplazamiento
     function actualizarProgresoScroll() {
       const alturaTotal = document.documentElement.scrollHeight - window.innerHeight;
       const progreso = alturaTotal > 0 ? Math.min(1, Math.max(0, window.scrollY / alturaTotal)) : 0;
@@ -987,7 +923,6 @@
     window.addEventListener("resize", actualizarProgresoScroll);
     actualizarProgresoScroll();
 
-    // Cronómetro en tiempo real
     const cdDays = document.getElementById("cdDays");
     const cdHours = document.getElementById("cdHours");
     const cdMinutes = document.getElementById("cdMinutes");
@@ -1011,68 +946,69 @@
     actualizarCronometro();
     setInterval(actualizarCronometro, 1000);
 
-    // Reproducción automática y posicionamiento estricto en el segundo 52
     const playerAudio = document.getElementById("playerAudio");
-    let inicioYaFijado = false;
+    let saltoAplicado = false;
 
-    function aplicarSegundo52() {
+    function saltarA52() {
       try {
-        if (playerAudio.readyState >= 1) {
+        if (playerAudio.readyState >= 1 && !isNaN(playerAudio.duration) && playerAudio.duration > INICIO_CANCION_SEGUNDOS) {
           playerAudio.currentTime = INICIO_CANCION_SEGUNDOS;
-          inicioYaFijado = true;
-          return true;
+          saltoAplicado = true;
         }
       } catch (e) {}
-      return false;
     }
 
-    async function intentarReproducirAutomaticamente() {
-      aplicarSegundo52();
+    async function iniciarMusica52() {
+      saltarA52();
       try {
         await playerAudio.play();
-        if (!inicioYaFijado) {
-          aplicarSegundo52();
+        if (!saltoAplicado) {
+          setTimeout(() => {
+            try {
+              playerAudio.currentTime = INICIO_CANCION_SEGUNDOS;
+              saltoAplicado = true;
+            } catch (e) {}
+          }, 200);
         }
       } catch (err) {
-        const desbloquearAlTocar = async () => {
-          aplicarSegundo52();
+        const alTocarPantalla = async () => {
+          saltarA52();
           try {
             await playerAudio.play();
-            if (!inicioYaFijado) aplicarSegundo52();
+            setTimeout(() => {
+              try {
+                playerAudio.currentTime = INICIO_CANCION_SEGUNDOS;
+                saltoAplicado = true;
+              } catch (e) {}
+            }, 200);
           } catch (e) {}
-          document.removeEventListener("pointerdown", desbloquearAlTocar);
-          document.removeEventListener("touchstart", desbloquearAlTocar);
+          document.removeEventListener("pointerdown", alTocarPantalla);
+          document.removeEventListener("touchstart", alTocarPantalla);
         };
-        document.addEventListener("pointerdown", desbloquearAlTocar, { once: true });
-        document.addEventListener("touchstart", desbloquearAlTocar, { once: true });
+        document.addEventListener("pointerdown", alTocarPantalla, { once: true });
+        document.addEventListener("touchstart", alTocarPantalla, { once: true });
       }
     }
 
     playerAudio.addEventListener("loadedmetadata", () => {
-      if (!inicioYaFijado) {
-        aplicarSegundo52();
+      saltarA52();
+      iniciarMusica52();
+    });
+
+    playerAudio.addEventListener("play", () => {
+      if (!saltoAplicado && playerAudio.currentTime < 10) {
+        setTimeout(() => {
+          try {
+            playerAudio.currentTime = INICIO_CANCION_SEGUNDOS;
+            saltoAplicado = true;
+          } catch (e) {}
+        }, 150);
       }
     });
 
-    playerAudio.addEventListener("canplay", () => {
-      if (!inicioYaFijado) {
-        aplicarSegundo52();
-      }
-    });
+    window.addEventListener("DOMContentLoaded", iniciarMusica52);
+    iniciarMusica52();
 
-    playerAudio.addEventListener("playing", () => {
-      if (!inicioYaFijado && playerAudio.currentTime < INICIO_CANCION_SEGUNDOS) {
-        try {
-          playerAudio.currentTime = INICIO_CANCION_SEGUNDOS;
-          inicioYaFijado = true;
-        } catch (e) {}
-      }
-    });
-
-    window.addEventListener("DOMContentLoaded", intentarReproducirAutomaticamente);
-    intentarReproducirAutomaticamente();
-
-    // Mensaje dinámico de WhatsApp
     const btnWhatsAppRsvp = document.getElementById("btnWhatsAppRsvp");
     function actualizarWhatsApp() {
       const nombre = document.getElementById("guestName").value.trim();
@@ -1086,7 +1022,6 @@
     document.getElementById("guestName").addEventListener("input", actualizarWhatsApp);
     document.getElementById("guestCount").addEventListener("change", actualizarWhatsApp);
 
-    // Aparición suave al deslizar
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -1095,7 +1030,7 @@
           }
         });
       },
-      { threshold: 0.1 }
+      { threshold: 0.08 }
     );
 
     document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
