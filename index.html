@@ -344,30 +344,22 @@
     }
 
     .parents-names {
-      font-size: 1.45rem;
+      font-size: 1.48rem;
       font-weight: 600;
       color: var(--ink);
       line-height: 1.45;
       text-align: center;
-      margin-bottom: 8px;
+      margin-bottom: 0;
     }
 
     .parents-amp {
       display: block;
       font-family: var(--font-script);
-      font-size: 2.1rem;
+      font-size: 2.15rem;
       font-weight: 400;
       color: var(--muted);
       line-height: 1.1;
       margin: 4px 0;
-    }
-
-    .parents-sub {
-      font-size: 1.08rem;
-      font-style: italic;
-      color: var(--muted);
-      text-align: center;
-      margin-bottom: 0;
     }
 
     .btns {
@@ -602,6 +594,10 @@
       font-size: 1.1rem;
     }
 
+    .guest-names-group {
+      margin-bottom: 4px;
+    }
+
     .gallery-list {
       display: grid;
       grid-template-columns: 1fr;
@@ -757,7 +753,6 @@
             <span class="parents-amp" aria-hidden="true">&amp;</span>
             Lucía Calderas
           </p>
-          <p class="parents-sub">Padres de la festejada</p>
         </div>
       </div>
     </section>
@@ -884,20 +879,19 @@
       <div class="card-body">
         <h2>Confirmación de asistencia</h2>
         <p>
-          Para organizar cada lugar con cuidado, te pedimos confirmar tu asistencia enviando un mensaje por WhatsApp indicando tu nombre y el número de pases asignados.
+          Para organizar cada lugar con cuidado, selecciona la cantidad de boletos asignados y escribe el nombre de cada persona que asistirá para enviar tu confirmación por WhatsApp.
         </p>
 
         <div class="rsvp-form">
-          <label for="guestName">Nombre completo</label>
-          <input type="text" id="guestName" placeholder="Escribe tu nombre y apellido" />
-
-          <label for="guestCount">Número de pases</label>
-          <select id="guestCount">
-            <option value="1 persona">1 persona</option>
-            <option value="2 personas">2 personas</option>
-            <option value="3 personas">3 personas</option>
-            <option value="4 personas">4 personas</option>
+          <label for="ticketCount">Boletos asignados</label>
+          <select id="ticketCount">
+            <option value="1" selected>1 boleto</option>
+            <option value="2">2 boletos</option>
+            <option value="3">3 boletos</option>
+            <option value="4">4 boletos</option>
           </select>
+
+          <div id="guestNameFields" class="guest-names-group"></div>
 
           <div class="btns" style="margin-top: 6px;">
             <a
@@ -1056,18 +1050,50 @@
     window.addEventListener("DOMContentLoaded", iniciarMusica52);
     iniciarMusica52();
 
+    const ticketCountSelect = document.getElementById("ticketCount");
+    const guestNameFields = document.getElementById("guestNameFields");
     const btnWhatsAppRsvp = document.getElementById("btnWhatsAppRsvp");
+
+    function renderizarCamposNombres() {
+      const cantidad = parseInt(ticketCountSelect.value, 10) || 1;
+      const valoresPrevios = Array.from(guestNameFields.querySelectorAll("input")).map((input) => input.value);
+
+      guestNameFields.innerHTML = "";
+      for (let i = 1; i <= cantidad; i++) {
+        const label = document.createElement("label");
+        label.setAttribute("for", `guestName${i}`);
+        label.textContent = cantidad === 1 ? "Nombre completo" : `Nombre del boleto ${i}`;
+
+        const input = document.createElement("input");
+        input.type = "text";
+        input.id = `guestName${i}`;
+        input.placeholder = `Escribe el nombre completo ${i}`;
+        input.value = valoresPrevios[i - 1] || "";
+        input.addEventListener("input", actualizarWhatsApp);
+
+        guestNameFields.appendChild(label);
+        guestNameFields.appendChild(input);
+      }
+
+      actualizarWhatsApp();
+    }
+
     function actualizarWhatsApp() {
-      const nombre = document.getElementById("guestName").value.trim();
-      const pases = document.getElementById("guestCount").value;
-      const mensaje = nombre
-        ? `Hola, soy ${nombre} y quiero confirmar mi asistencia (${pases}) a los XV años de Renata.`
-        : "Hola, quiero confirmar mi asistencia a los XV años de Renata.";
+      const cantidad = parseInt(ticketCountSelect.value, 10) || 1;
+      const nombres = Array.from(guestNameFields.querySelectorAll("input"))
+        .map((input) => input.value.trim())
+        .filter(Boolean);
+
+      const etiquetaBoletos = cantidad === 1 ? "1 boleto" : `${cantidad} boletos`;
+      const mensaje = nombres.length
+        ? `Hola, quiero confirmar asistencia (${etiquetaBoletos}) a los XV años de Renata. Asistentes: ${nombres.join(", ")}.`
+        : `Hola, quiero confirmar asistencia (${etiquetaBoletos}) a los XV años de Renata.`;
+
       btnWhatsAppRsvp.href = `https://wa.me/${TELEFONO_CONFIRMACION}?text=${encodeURIComponent(mensaje)}`;
     }
 
-    document.getElementById("guestName").addEventListener("input", actualizarWhatsApp);
-    document.getElementById("guestCount").addEventListener("change", actualizarWhatsApp);
+    ticketCountSelect.addEventListener("change", renderizarCamposNombres);
+    renderizarCamposNombres();
 
     const observer = new IntersectionObserver(
       (entries) => {
