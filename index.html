@@ -565,39 +565,6 @@
       line-height: 1.5;
     }
 
-    .rsvp-form {
-      background: var(--soft);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 20px;
-      margin-top: 16px;
-    }
-
-    .rsvp-form label {
-      display: block;
-      font-size: 1.04rem;
-      font-weight: 600;
-      color: var(--ink);
-      margin-bottom: 6px;
-    }
-
-    .rsvp-form input,
-    .rsvp-form select {
-      width: 100%;
-      padding: 12px 14px;
-      margin-bottom: 16px;
-      border-radius: 10px;
-      border: 1px solid #bdbdbd;
-      background: #ffffff;
-      color: var(--ink);
-      font-family: var(--font-serif);
-      font-size: 1.1rem;
-    }
-
-    .guest-names-group {
-      margin-bottom: 4px;
-    }
-
     .gallery-list {
       display: grid;
       grid-template-columns: 1fr;
@@ -762,7 +729,7 @@
       <div class="card-body">
         <h2>Fecha, hora y recepción</h2>
         <p>
-          La celebración tendrá lugar el <strong>sábado 27 de febrero de 2027 a las 8:00 pm</strong> en el <strong>Salón Kristal</strong>, en Ecatepec de Morelos. Te pedimos considerar tu traslado con anticipación para comenzar puntuales.
+          La celebración tendrá lugar el <strong>sábado 27 de febrero de 2027 a las 8:00 pm</strong> en el <strong>Salón Kristal</strong>. Te pedimos considerar tu traslado con anticipación para comenzar puntuales.
         </p>
 
         <div class="event-meta">
@@ -874,39 +841,27 @@
       </div>
     </section>
 
-    <!-- 7. CONFIRMACIÓN POR WHATSAPP + ÚNICO AVISO DE SOLO ADULTOS -->
+    <!-- 7. CONFIRMACIÓN POR WHATSAPP CON UN SOLO BOTÓN + ÚNICO AVISO DE SOLO ADULTOS -->
     <section class="card reveal">
       <div class="card-body">
         <h2>Confirmación de asistencia</h2>
         <p>
-          Para organizar cada lugar con cuidado, selecciona la cantidad de boletos asignados y escribe el nombre de cada persona que asistirá para enviar tu confirmación por WhatsApp.
+          Para organizar cada lugar con cuidado, toca el botón para enviar tu confirmación por WhatsApp y ahí te indicaremos cuántos boletos tienes asignados.
         </p>
 
-        <div class="rsvp-form">
-          <label for="ticketCount">Boletos asignados</label>
-          <select id="ticketCount">
-            <option value="1" selected>1 boleto</option>
-            <option value="2">2 boletos</option>
-            <option value="3">3 boletos</option>
-            <option value="4">4 boletos</option>
-          </select>
-
-          <div id="guestNameFields" class="guest-names-group"></div>
-
-          <div class="btns" style="margin-top: 6px;">
-            <a
-              class="btn btn-primary"
-              id="btnWhatsAppRsvp"
-              href="https://wa.me/525588001157?text=Hola%2C%20quiero%20confirmar%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Renata."
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-              </svg>
-              Confirmar por WhatsApp
-            </a>
-          </div>
+        <div class="btns">
+          <a
+            class="btn btn-primary"
+            id="btnWhatsAppRsvp"
+            href="https://wa.me/525588001157?text=Hola%2C%20quiero%20confirmar%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Renata."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            Confirmar asistencia por WhatsApp
+          </a>
         </div>
 
         <div class="standalone-note">
@@ -1050,50 +1005,11 @@
     window.addEventListener("DOMContentLoaded", iniciarMusica52);
     iniciarMusica52();
 
-    const ticketCountSelect = document.getElementById("ticketCount");
-    const guestNameFields = document.getElementById("guestNameFields");
     const btnWhatsAppRsvp = document.getElementById("btnWhatsAppRsvp");
-
-    function renderizarCamposNombres() {
-      const cantidad = parseInt(ticketCountSelect.value, 10) || 1;
-      const valoresPrevios = Array.from(guestNameFields.querySelectorAll("input")).map((input) => input.value);
-
-      guestNameFields.innerHTML = "";
-      for (let i = 1; i <= cantidad; i++) {
-        const label = document.createElement("label");
-        label.setAttribute("for", `guestName${i}`);
-        label.textContent = cantidad === 1 ? "Nombre completo" : `Nombre del boleto ${i}`;
-
-        const input = document.createElement("input");
-        input.type = "text";
-        input.id = `guestName${i}`;
-        input.placeholder = `Escribe el nombre completo ${i}`;
-        input.value = valoresPrevios[i - 1] || "";
-        input.addEventListener("input", actualizarWhatsApp);
-
-        guestNameFields.appendChild(label);
-        guestNameFields.appendChild(input);
-      }
-
-      actualizarWhatsApp();
+    if (btnWhatsAppRsvp) {
+      const mensajeConfirmacion = "Hola, quiero confirmar mi asistencia a los XV años de Renata.";
+      btnWhatsAppRsvp.href = `https://wa.me/${TELEFONO_CONFIRMACION}?text=${encodeURIComponent(mensajeConfirmacion)}`;
     }
-
-    function actualizarWhatsApp() {
-      const cantidad = parseInt(ticketCountSelect.value, 10) || 1;
-      const nombres = Array.from(guestNameFields.querySelectorAll("input"))
-        .map((input) => input.value.trim())
-        .filter(Boolean);
-
-      const etiquetaBoletos = cantidad === 1 ? "1 boleto" : `${cantidad} boletos`;
-      const mensaje = nombres.length
-        ? `Hola, quiero confirmar asistencia (${etiquetaBoletos}) a los XV años de Renata. Asistentes: ${nombres.join(", ")}.`
-        : `Hola, quiero confirmar asistencia (${etiquetaBoletos}) a los XV años de Renata.`;
-
-      btnWhatsAppRsvp.href = `https://wa.me/${TELEFONO_CONFIRMACION}?text=${encodeURIComponent(mensaje)}`;
-    }
-
-    ticketCountSelect.addEventListener("change", renderizarCamposNombres);
-    renderizarCamposNombres();
 
     const observer = new IntersectionObserver(
       (entries) => {
