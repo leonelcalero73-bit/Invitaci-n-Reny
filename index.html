@@ -645,7 +645,8 @@
           class="photo-full"
           src="vestido.png"
           alt=""
-          onerror="this.parentElement.style.display='none'"
+          data-fallbacks="vestido.jpg,vestido.webp,vestido.jpeg"
+          onerror="intentarSiguienteImagen(this)"
         />
       </div>
       <div class="card-body">
@@ -693,7 +694,7 @@
             </svg>
             <span>Lana Del Rey — Pretty When You Cry</span>
           </div>
-          <audio id="playerAudio" preload="metadata" controls>
+          <audio id="playerAudio" autoplay preload="auto" controls>
             <source
               src="https://github.com/leonelcalero73-bit/audio-reny/raw/refs/heads/main/Pretty%20When%20You%20Cry.mp3"
               type="audio/mpeg"
@@ -715,7 +716,8 @@
             class="photo-full"
             src="renata-portada.png"
             alt=""
-            onerror="this.parentElement.style.display='none'"
+            data-fallbacks="renata-portada.jpg,renata-portada.webp,renata-portada.jpeg"
+            onerror="intentarSiguienteImagen(this)"
           />
         </div>
         <p>
@@ -759,7 +761,8 @@
             class="photo-full"
             src="salon.webp"
             alt=""
-            onerror="this.parentElement.style.display='none'"
+            data-fallbacks="salon.png,salon.jpg,salon.jpeg"
+            onerror="intentarSiguienteImagen(this)"
           />
         </div>
 
@@ -916,16 +919,36 @@
         <h2>Galería</h2>
         <div class="gallery-list">
           <div class="gallery-card">
-            <img src="galeria-1.png" alt="" onerror="this.parentElement.style.display='none'" />
+            <img
+              src="galeria-1.png"
+              alt=""
+              data-fallbacks="galeria-1.jpg,galeria-1.webp,galeria-1.jpeg"
+              onerror="intentarSiguienteImagen(this)"
+            />
           </div>
           <div class="gallery-card">
-            <img src="galeria-2.png" alt="" onerror="this.parentElement.style.display='none'" />
+            <img
+              src="galeria-2.png"
+              alt=""
+              data-fallbacks="galeria-2.jpg,galeria-2.webp,galeria-2.jpeg"
+              onerror="intentarSiguienteImagen(this)"
+            />
           </div>
           <div class="gallery-card">
-            <img src="galeria-3.jpg" alt="" onerror="this.parentElement.style.display='none'" />
+            <img
+              src="galeria-3.jpg"
+              alt=""
+              data-fallbacks="galeria-3.png,galeria-3.webp,galeria-3.jpeg"
+              onerror="intentarSiguienteImagen(this)"
+            />
           </div>
           <div class="gallery-card">
-            <img src="galeria-4.png" alt="" onerror="this.parentElement.style.display='none'" />
+            <img
+              src="galeria-4.png"
+              alt=""
+              data-fallbacks="galeria-4.jpg,galeria-4.webp,galeria-4.jpeg"
+              onerror="intentarSiguienteImagen(this)"
+            />
           </div>
         </div>
       </div>
@@ -936,6 +959,22 @@
     const INICIO_CANCION_SEGUNDOS = 52;
     const TELEFONO_CONFIRMACION = "525588001157";
     const FECHA_EVENTO = new Date("2027-02-27T20:00:00-06:00").getTime();
+
+    // Respaldo de extensión para imágenes si en el repositorio tienen otra terminación
+    function intentarSiguienteImagen(img) {
+      const lista = (img.dataset.fallbacks || "")
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const idx = Number(img.dataset.fallbackIdx || 0);
+      if (idx < lista.length) {
+        img.dataset.fallbackIdx = String(idx + 1);
+        img.src = lista[idx];
+      } else {
+        const cont = img.closest(".photo-box, .gallery-card");
+        if (cont) cont.style.display = "none";
+      }
+    }
 
     // Progreso y movimiento sutil vinculado al desplazamiento
     function actualizarProgresoScroll() {
@@ -972,27 +1011,66 @@
     actualizarCronometro();
     setInterval(actualizarCronometro, 1000);
 
-    // Canción arrancando en el segundo 52
+    // Reproducción automática y posicionamiento estricto en el segundo 52
     const playerAudio = document.getElementById("playerAudio");
-    let inicioAplicado = false;
+    let inicioYaFijado = false;
 
-    function posicionarEnSegundo52() {
-      if (inicioAplicado) return;
+    function aplicarSegundo52() {
       try {
         if (playerAudio.readyState >= 1) {
           playerAudio.currentTime = INICIO_CANCION_SEGUNDOS;
-          inicioAplicado = true;
+          inicioYaFijado = true;
+          return true;
         }
       } catch (e) {}
+      return false;
     }
 
-    playerAudio.addEventListener("loadedmetadata", posicionarEnSegundo52);
-    playerAudio.addEventListener("play", () => {
-      if (!inicioAplicado && playerAudio.currentTime < INICIO_CANCION_SEGUNDOS) {
-        playerAudio.currentTime = INICIO_CANCION_SEGUNDOS;
-        inicioAplicado = true;
+    async function intentarReproducirAutomaticamente() {
+      aplicarSegundo52();
+      try {
+        await playerAudio.play();
+        if (!inicioYaFijado) {
+          aplicarSegundo52();
+        }
+      } catch (err) {
+        const desbloquearAlTocar = async () => {
+          aplicarSegundo52();
+          try {
+            await playerAudio.play();
+            if (!inicioYaFijado) aplicarSegundo52();
+          } catch (e) {}
+          document.removeEventListener("pointerdown", desbloquearAlTocar);
+          document.removeEventListener("touchstart", desbloquearAlTocar);
+        };
+        document.addEventListener("pointerdown", desbloquearAlTocar, { once: true });
+        document.addEventListener("touchstart", desbloquearAlTocar, { once: true });
+      }
+    }
+
+    playerAudio.addEventListener("loadedmetadata", () => {
+      if (!inicioYaFijado) {
+        aplicarSegundo52();
       }
     });
+
+    playerAudio.addEventListener("canplay", () => {
+      if (!inicioYaFijado) {
+        aplicarSegundo52();
+      }
+    });
+
+    playerAudio.addEventListener("playing", () => {
+      if (!inicioYaFijado && playerAudio.currentTime < INICIO_CANCION_SEGUNDOS) {
+        try {
+          playerAudio.currentTime = INICIO_CANCION_SEGUNDOS;
+          inicioYaFijado = true;
+        } catch (e) {}
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", intentarReproducirAutomaticamente);
+    intentarReproducirAutomaticamente();
 
     // Mensaje dinámico de WhatsApp
     const btnWhatsAppRsvp = document.getElementById("btnWhatsAppRsvp");
