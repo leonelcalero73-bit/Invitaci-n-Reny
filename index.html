@@ -1,77 +1,477 @@
-<!-- ... existing code ... -->
-          <div class="relative overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100 shadow-sm aspect-[3/4]">
-            <img
-              src="renata-portada.png"
-              alt="Retrato principal de Renata en su invitación de XV años"
-              class="h-full w-full object-cover object-top"
-              onerror="this.onerror=null;this.src='https://placehold.co/900x1200/18181b/e5e7eb?text=renata-portada.png';"
-            />
-          </div>
-<!-- ... existing code ... -->
-          <div class="overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100 aspect-[16/10]">
-            <img
-              src="salon.webp"
-              alt="Salón Kristal en Ecatepec de Morelos para los XV años de Renata"
-              class="h-full w-full object-cover"
-              onerror="this.onerror=null;this.src='https://placehold.co/1200x750/18181b/e5e7eb?text=salon.webp';"
-            />
-          </div>
-<!-- ... existing code ... -->
-          <div class="overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100 aspect-[4/5]">
-            <img
-              src="vestido.png"
-              alt="Detalle editorial de vestimenta formal para los XV años de Renata"
-              class="h-full w-full object-cover"
-              onerror="this.onerror=null;this.src='https://placehold.co/960x1200/18181b/e5e7eb?text=vestido.png';"
-            />
-          </div>
-          <div class="space-y-4">
-            <p class="text-[11px] uppercase tracking-[0.28em] text-[#666666]">Código de vestimenta</p>
-            <h3 class="text-2xl font-medium tracking-tight text-[#111111]">Etiqueta formal</h3>
-            <p class="text-sm leading-relaxed text-[#555555]">
-              Acompáñanos a celebrar este momento especial con un estilo formal acorde a la noche.
-            </p>
-            <p class="mt-6 text-[11px] uppercase tracking-[0.28em] text-[#666666]">
-              Caballeros formal · Damas: por favor evitar el color negro
-            </p>
-          </div>
-<!-- ... existing code ... -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          <figure class="overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100 aspect-[3/4]">
-            <img
-              src="galeria-1.png"
-              alt="Galería 1 de Renata"
-              class="h-full w-full object-cover object-top"
-              onerror="this.onerror=null;this.src='https://placehold.co/750x1000/18181b/e5e7eb?text=galeria-1.png';"
-            />
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100 aspect-[3/4]">
-            <img
-              src="galeria-2.png"
-              alt="Galería 2 de Renata"
-              class="h-full w-full object-cover object-top"
-              onerror="this.onerror=null;this.src='https://placehold.co/750x1000/18181b/e5e7eb?text=galeria-2.png';"
-            />
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100 aspect-[3/4]">
-            <img
-              src="galeria-3.jpg"
-              alt="Galería 3 de Renata"
-              class="h-full w-full object-cover object-top"
-              onerror="this.onerror=null;this.src='https://placehold.co/750x1000/18181b/e5e7eb?text=galeria-3.jpg';"
-            />
-          </figure>
-          <figure class="overflow-hidden rounded-2xl border border-neutral-200 bg-neutral-100 aspect-[3/4]">
-            <img
-              src="galeria-4.png"
-              alt="Galería 4 de Renata"
-              class="h-full w-full object-cover object-top"
-              onerror="this.onerror=null;this.src='https://placehold.co/750x1000/18181b/e5e7eb?text=galeria-4.png';"
-            />
-          </figure>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>XV Años de Renata</title>
+  <style>
+    :root {
+      --bg: #110e12;
+      --surface: #1b161d;
+      --card: #241d27;
+      --text: #f7f2f8;
+      --muted: #c8bccd;
+      --accent: #e5b8c8;
+      --accent-dark: #9d6b80;
+      --border: rgba(247, 242, 248, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Georgia, "Times New Roman", serif;
+      background: linear-gradient(180deg, #0d0a0e 0%, var(--bg) 45%, #161118 100%);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 52px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 20px 16px;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      margin-bottom: 22px;
+    }
+
+    .hero img {
+      width: 100%;
+      max-height: 460px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-content {
+      padding: 24px 20px 28px;
+      text-align: center;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: normal;
+      margin-bottom: 10px;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1.02rem;
+      margin-bottom: 20px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: center;
+    }
+
+    button,
+    a.btn {
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      padding: 12px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    button:active,
+    a.btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #161018;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+    }
+
+    .audio-box {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .audio-status {
+      color: var(--accent);
+      margin-top: 6px;
+      font-weight: 500;
+    }
+
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 18px;
+      margin-bottom: 20px;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      font-weight: normal;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+      margin-bottom: 16px;
+    }
+
+    .detail-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    .detail-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-size: 0.98rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .feature-img {
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 14px;
+      margin-top: 14px;
+      display: block;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .rsvp-panel {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 14px;
+      background: var(--card);
+      border: 1px solid var(--accent-dark);
+      font-family: system-ui, -apple-system, sans-serif;
+      text-align: left;
+    }
+
+    .rsvp-panel.visible {
+      display: block;
+    }
+
+    .rsvp-panel input,
+    .rsvp-panel select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 6px;
+      margin-bottom: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #141016;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .gift-note {
+      color: var(--muted);
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <img
+        src="renata-portada.png"
+        alt="Retrato principal de Renata en su invitación de XV años"
+      />
+      <div class="hero-content">
+        <span class="tag">Mis XV Años</span>
+        <h1>Renata</h1>
+        <p class="subtitle">
+          Acompáñanos a celebrar este día tan especial el sábado 27 de febrero de 2027 a las 8:00 pm.
+        </p>
+
+        <div class="actions">
+          <button type="button" class="btn-primary" id="btnAudio">
+            Reproducir música (desde 0:52)
+          </button>
+          <button type="button" class="btn-secondary" id="btnRsvp">
+            Confirmar asistencia
+          </button>
+          <a
+            class="btn btn-secondary"
+            href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60059283"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Mesa de regalos Liverpool
+          </a>
         </div>
-<!-- ... existing code ... -->
-  const CANCION_MP3_URL = "https://github.com/leonelcalero73-bit/audio-reny/raw/refs/heads/main/Pretty%20When%20You%20Cry.mp3";
-  const INICIO_CANCION_SEGUNDOS = 52;
-  const YOUTUBE_SEARCH_URL = "https://www.youtube.com/results?search_query=Lana+Del+Rey+Pretty+When+You+Cry";
-<!-- ... existing code ... -->
+
+        <div class="audio-box">
+          <div>Canción: Lana Del Rey — Pretty When You Cry (inicio en 0:52)</div>
+          <div class="audio-status" id="audioStatus">Listo para reproducir desde el segundo 52.</div>
+          <audio id="playerAudio" preload="metadata" controls style="width: 100%; margin-top: 10px;">
+            <source
+              src="https://github.com/leonelcalero73-bit/audio-reny/raw/refs/heads/main/Pretty%20When%20You%20Cry.mp3"
+              type="audio/mpeg"
+            />
+          </audio>
+        </div>
+
+        <div class="rsvp-panel" id="rsvpPanel">
+          <h3 style="font-size: 1rem; margin-bottom: 10px; color: var(--accent);">Confirmación de asistencia</h3>
+          <label for="guestName">Nombre del invitado</label>
+          <input type="text" id="guestName" placeholder="Escribe tu nombre completo" />
+
+          <label for="guestCount">Número de pases</label>
+          <select id="guestCount">
+            <option value="1 persona">1 persona</option>
+            <option value="2 personas">2 personas</option>
+            <option value="3 personas">3 personas</option>
+            <option value="4 personas">4 personas</option>
+          </select>
+
+          <div class="actions" style="justify-content: flex-start;">
+            <a
+              class="btn btn-primary"
+              id="btnWhatsAppRsvp"
+              href="https://wa.me/525588001157?text=Hola%2C%20quiero%20confirmar%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Renata."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Confirmar por WhatsApp (+52 55 8800 1157)
+            </a>
+            <a class="btn btn-secondary" href="tel:+525588001157">
+              Llamar al +52 55 8800 1157
+            </a>
+          </div>
+          <p class="audio-status" id="rsvpMessage"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="confirmacion-asistencia">
+      <h2>Fecha, hora y ubicación</h2>
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-label">Fecha</span>
+          <span class="detail-value">Sábado 27 de febrero de 2027</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Hora</span>
+          <span class="detail-value">8:00 pm</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Recepción</span>
+          <span class="detail-value">Salón Kristal, Ecatepec de Morelos</span>
+        </div>
+      </div>
+      <div class="actions" style="justify-content: flex-start;">
+        <a
+          class="btn btn-primary"
+          href="https://www.google.com/maps/search/?api=1&query=Salon+Kristal+Ecatepec+de+Morelos"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ver ubicación en Maps
+        </a>
+        <a
+          class="btn btn-secondary"
+          href="https://wa.me/525588001157?text=Hola%2C%20quiero%20confirmar%20mi%20asistencia%20a%20los%20XV%20a%C3%B1os%20de%20Renata."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Confirmar asistencia (+52 55 8800 1157)
+        </a>
+      </div>
+      <img
+        class="feature-img"
+        src="salon.webp"
+        alt="Salón Kristal en Ecatepec de Morelos para los XV años de Renata"
+      />
+    </section>
+
+    <section class="section" id="mesa-de-regalos">
+      <h2>Mesa de regalos</h2>
+      <p class="gift-note">
+        Tu presencia es nuestro mayor regalo. Si deseas tener un detalle con Renata, puedes consultar su mesa de regalos en Liverpool.
+      </p>
+      <div class="details-grid">
+        <div class="detail-item">
+          <span class="detail-label">Tienda</span>
+          <span class="detail-value">Liverpool — Lista #60059283</span>
+        </div>
+        <div class="detail-item">
+          <span class="detail-label">Contacto y confirmación</span>
+          <span class="detail-value">+52 55 8800 1157</span>
+        </div>
+      </div>
+      <div class="actions" style="justify-content: flex-start;">
+        <a
+          class="btn btn-primary"
+          href="https://mesaderegalos.liverpool.com.mx/milistaderegalos/60059283"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Abrir mesa de regalos en Liverpool
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Código de vestimenta</h2>
+      <p><strong>Etiqueta formal</strong></p>
+      <p style="color: var(--muted); margin-top: 6px;">
+        Acompáñanos a celebrar este momento especial con un estilo formal acorde a la noche. Caballeros: formal · Damas: por favor evitar el color negro.
+      </p>
+      <img
+        class="feature-img"
+        src="vestido.png"
+        alt="Detalle editorial de vestimenta formal para los XV años de Renata"
+      />
+    </section>
+
+    <section class="section">
+      <h2>Galería</h2>
+      <div class="gallery">
+        <img src="galeria-1.png" alt="Galería 1 de Renata" />
+        <img src="galeria-2.png" alt="Galería 2 de Renata" />
+        <img src="galeria-3.jpg" alt="Galería 3 de Renata" />
+        <img src="galeria-4.png" alt="Galería 4 de Renata" />
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const CANCION_MP3_URL =
+      "https://github.com/leonelcalero73-bit/audio-reny/raw/refs/heads/main/Pretty%20When%20You%20Cry.mp3";
+    const INICIO_CANCION_SEGUNDOS = 52;
+    const YOUTUBE_SEARCH_URL =
+      "https://www.youtube.com/results?search_query=Lana+Del+Rey+Pretty+When+You+Cry";
+    const LIVERPOOL_URL =
+      "https://mesaderegalos.liverpool.com.mx/milistaderegalos/60059283";
+    const TELEFONO_CONFIRMACION = "525588001157";
+
+    const playerAudio = document.getElementById("playerAudio");
+    const btnAudio = document.getElementById("btnAudio");
+    const audioStatus = document.getElementById("audioStatus");
+    const btnRsvp = document.getElementById("btnRsvp");
+    const rsvpPanel = document.getElementById("rsvpPanel");
+    const btnWhatsAppRsvp = document.getElementById("btnWhatsAppRsvp");
+    const rsvpMessage = document.getElementById("rsvpMessage");
+
+    function irAlSegundo52() {
+      try {
+        if (playerAudio.readyState >= 1) {
+          playerAudio.currentTime = INICIO_CANCION_SEGUNDOS;
+        } else {
+          playerAudio.addEventListener(
+            "loadedmetadata",
+            () => {
+              playerAudio.currentTime = INICIO_CANCION_SEGUNDOS;
+            },
+            { once: true }
+          );
+        }
+      } catch (e) {
+        audioStatus.textContent = "No se pudo ajustar el segundo 52 automáticamente.";
+      }
+    }
+
+    irAlSegundo52();
+
+    btnAudio.addEventListener("click", async () => {
+      irAlSegundo52();
+      try {
+        await playerAudio.play();
+        audioStatus.textContent = "Reproduciendo desde el segundo 52...";
+      } catch (err) {
+        audioStatus.textContent =
+          "Toca reproducir en el reproductor o abre en YouTube: " + YOUTUBE_SEARCH_URL;
+      }
+    });
+
+    btnRsvp.addEventListener("click", () => {
+      rsvpPanel.classList.add("visible");
+      rsvpPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+
+    function actualizarEnlaceWhatsApp() {
+      const nombre = document.getElementById("guestName").value.trim();
+      const pases = document.getElementById("guestCount").value;
+      const texto = nombre
+        ? `Hola, soy ${nombre} y quiero confirmar mi asistencia (${pases}) a los XV años de Renata.`
+        : "Hola, quiero confirmar mi asistencia a los XV años de Renata.";
+      btnWhatsAppRsvp.href = `https://wa.me/${TELEFONO_CONFIRMACION}?text=${encodeURIComponent(texto)}`;
+      if (nombre) {
+        rsvpMessage.textContent = `Listo para enviar confirmación de ${nombre} (${pases}).`;
+      }
+    }
+
+    document.getElementById("guestName").addEventListener("input", actualizarEnlaceWhatsApp);
+    document.getElementById("guestCount").addEventListener("change", actualizarEnlaceWhatsApp);
+  </script>
+</body>
+</html>
