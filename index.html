@@ -18,6 +18,10 @@
       --ink: #111111;
       --muted: #4a4a4a;
       --line: #dcdad5;
+      --gold-dark: #8c6b28;
+      --gold-mid: #c5a059;
+      --gold-warm: #b0893d;
+      --gold-grad: linear-gradient(135deg, #8a6823 0%, #c8a35b 48%, #9d7930 100%);
       --font-script: "Great Vibes", cursive;
       --font-serif: "Cormorant Garamond", Georgia, serif;
       --scroll-p: 0;
@@ -57,7 +61,7 @@
     .scroll-fill {
       height: 100%;
       width: calc(var(--scroll-p) * 100%);
-      background: var(--ink);
+      background: var(--gold-grad);
       transition: width 0.08s linear;
     }
 
@@ -115,7 +119,7 @@
       content: "";
       position: absolute;
       inset: 8px;
-      border: 1px solid rgba(17, 17, 17, 0.06);
+      border: 1px solid rgba(197, 160, 89, 0.25);
       border-radius: 14px;
       pointer-events: none;
       z-index: 3;
@@ -182,13 +186,13 @@
       justify-content: center;
       gap: 12px;
       margin: 0 auto 12px;
-      color: var(--muted);
+      color: var(--gold-warm);
     }
 
     .ornament span {
       width: 56px;
       height: 1px;
-      background: var(--line);
+      background: linear-gradient(90deg, transparent, var(--gold-mid), transparent);
       display: inline-block;
     }
 
@@ -198,7 +202,7 @@
       font-weight: 600;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--gold-dark);
       text-align: center;
       margin-bottom: 6px;
     }
@@ -209,7 +213,11 @@
       font-weight: 400;
       line-height: 1.1;
       text-align: center;
-      color: var(--ink);
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 2px 6px rgba(140, 107, 40, 0.14));
       margin-bottom: 16px;
       animation: slowFloat 5s ease-in-out infinite;
     }
@@ -312,10 +320,14 @@
       font-weight: 400;
       line-height: 1.15;
       text-align: center;
-      color: var(--ink);
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 1px 4px rgba(140, 107, 40, 0.12));
       padding-bottom: 12px;
       margin-bottom: 20px;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid rgba(197, 160, 89, 0.35);
     }
 
     p {
@@ -357,7 +369,7 @@
       font-family: var(--font-script);
       font-size: 2.15rem;
       font-weight: 400;
-      color: var(--muted);
+      color: var(--gold-dark);
       line-height: 1.1;
       margin: 4px 0;
     }
@@ -438,7 +450,7 @@
       width: 22px;
       height: 22px;
       margin-bottom: 8px;
-      color: var(--ink);
+      color: var(--gold-dark);
     }
 
     .meta-kicker {
@@ -461,7 +473,7 @@
       margin-top: 22px;
       background: var(--soft);
       border: 1px solid var(--line);
-      border-top: 2px solid var(--ink);
+      border-top: 2px solid var(--gold-mid);
       border-radius: 16px;
       padding: 20px;
       display: flex;
@@ -473,14 +485,14 @@
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      border: 1px solid var(--ink);
+      border: 1px solid var(--gold-mid);
       background: var(--paper);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       margin-top: 2px;
-      color: var(--ink);
+      color: var(--gold-dark);
     }
 
     .standalone-note svg {
@@ -536,12 +548,12 @@
       height: 58px;
       margin: 0 auto 12px;
       border-radius: 50%;
-      border: 1px solid var(--ink);
+      border: 1px solid var(--gold-mid);
       background: var(--paper);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--ink);
+      color: var(--gold-dark);
     }
 
     .dress-icon svg {
