@@ -944,66 +944,82 @@
 
     const playerAudio = document.getElementById("playerAudio");
     let saltoAplicado = false;
+    let musicaIniciada = false;
 
-    function saltarA52() {
+    function irAlSegundo52() {
       try {
-        if (playerAudio.readyState >= 1 && !isNaN(playerAudio.duration) && playerAudio.duration > INICIO_CANCION_SEGUNDOS) {
+        if (!isNaN(playerAudio.duration) && playerAudio.duration > INICIO_CANCION_SEGUNDOS) {
           playerAudio.currentTime = INICIO_CANCION_SEGUNDOS;
           saltoAplicado = true;
         }
       } catch (e) {}
     }
 
-    async function iniciarMusica52() {
-      saltarA52();
+    function limpiarListenersInteraccion() {
+      document.removeEventListener("pointerdown", activarAudioAlPrimerToque);
+      document.removeEventListener("touchstart", activarAudioAlPrimerToque);
+      document.removeEventListener("keydown", activarAudioAlPrimerToque);
+    }
+
+    async function activarAudioAlPrimerToque() {
+      if (musicaIniciada && !playerAudio.paused) {
+        limpiarListenersInteraccion();
+        return;
+      }
+
       try {
+        if (playerAudio.readyState >= 1) {
+          irAlSegundo52();
+        }
         await playerAudio.play();
+        musicaIniciada = true;
+        limpiarListenersInteraccion();
+
         if (!saltoAplicado) {
           setTimeout(() => {
-            try {
-              playerAudio.currentTime = INICIO_CANCION_SEGUNDOS;
-              saltoAplicado = true;
-            } catch (e) {}
-          }, 200);
+            irAlSegundo52();
+          }, 220);
+        }
+      } catch (e) {}
+    }
+
+    async function intentarAutoplayInicial() {
+      try {
+        if (playerAudio.readyState >= 1) {
+          irAlSegundo52();
+        }
+        await playerAudio.play();
+        musicaIniciada = true;
+        limpiarListenersInteraccion();
+        if (!saltoAplicado) {
+          setTimeout(() => {
+            irAlSegundo52();
+          }, 220);
         }
       } catch (err) {
-        const alTocarPantalla = async () => {
-          saltarA52();
-          try {
-            await playerAudio.play();
-            setTimeout(() => {
-              try {
-                playerAudio.currentTime = INICIO_CANCION_SEGUNDOS;
-                saltoAplicado = true;
-              } catch (e) {}
-            }, 200);
-          } catch (e) {}
-          document.removeEventListener("pointerdown", alTocarPantalla);
-          document.removeEventListener("touchstart", alTocarPantalla);
-        };
-        document.addEventListener("pointerdown", alTocarPantalla, { once: true });
-        document.addEventListener("touchstart", alTocarPantalla, { once: true });
+        document.addEventListener("pointerdown", activarAudioAlPrimerToque, { passive: true });
+        document.addEventListener("touchstart", activarAudioAlPrimerToque, { passive: true });
+        document.addEventListener("keydown", activarAudioAlPrimerToque);
       }
     }
 
     playerAudio.addEventListener("loadedmetadata", () => {
-      saltarA52();
-      iniciarMusica52();
-    });
-
-    playerAudio.addEventListener("play", () => {
-      if (!saltoAplicado && playerAudio.currentTime < 10) {
-        setTimeout(() => {
-          try {
-            playerAudio.currentTime = INICIO_CANCION_SEGUNDOS;
-            saltoAplicado = true;
-          } catch (e) {}
-        }, 150);
+      if (!saltoAplicado) {
+        irAlSegundo52();
       }
     });
 
-    window.addEventListener("DOMContentLoaded", iniciarMusica52);
-    iniciarMusica52();
+    playerAudio.addEventListener("play", () => {
+      musicaIniciada = true;
+      if (!saltoAplicado && playerAudio.currentTime < 10) {
+        setTimeout(() => {
+          irAlSegundo52();
+        }, 180);
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", intentarAutoplayInicial);
+    intentarAutoplayInicial();
 
     const btnWhatsAppRsvp = document.getElementById("btnWhatsAppRsvp");
     if (btnWhatsAppRsvp) {
