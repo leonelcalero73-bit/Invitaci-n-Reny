@@ -18,10 +18,9 @@
       --ink: #111111;
       --muted: #4a4a4a;
       --line: #dcdad5;
-      --gold-dark: #8c6b28;
-      --gold-mid: #c5a059;
-      --gold-warm: #b0893d;
-      --gold-grad: linear-gradient(135deg, #8a6823 0%, #c8a35b 48%, #9d7930 100%);
+      --gold: #a67c2e;
+      --gold-deep: #85601d;
+      --gold-soft: #c7a257;
       --font-script: "Great Vibes", cursive;
       --font-serif: "Cormorant Garamond", Georgia, serif;
       --scroll-p: 0;
@@ -61,7 +60,7 @@
     .scroll-fill {
       height: 100%;
       width: calc(var(--scroll-p) * 100%);
-      background: var(--gold-grad);
+      background: var(--gold);
       transition: width 0.08s linear;
     }
 
@@ -119,7 +118,7 @@
       content: "";
       position: absolute;
       inset: 8px;
-      border: 1px solid rgba(197, 160, 89, 0.25);
+      border: 1px solid rgba(166, 124, 46, 0.25);
       border-radius: 14px;
       pointer-events: none;
       z-index: 3;
@@ -186,13 +185,13 @@
       justify-content: center;
       gap: 12px;
       margin: 0 auto 12px;
-      color: var(--gold-warm);
+      color: var(--gold);
     }
 
     .ornament span {
       width: 56px;
       height: 1px;
-      background: linear-gradient(90deg, transparent, var(--gold-mid), transparent);
+      background: var(--gold-soft);
       display: inline-block;
     }
 
@@ -202,7 +201,7 @@
       font-weight: 600;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--gold-dark);
+      color: var(--gold-deep);
       text-align: center;
       margin-bottom: 6px;
     }
@@ -213,11 +212,8 @@
       font-weight: 400;
       line-height: 1.1;
       text-align: center;
-      background: var(--gold-grad);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 2px 6px rgba(140, 107, 40, 0.14));
+      color: var(--gold);
+      text-shadow: 0 1px 2px rgba(133, 96, 29, 0.2);
       margin-bottom: 16px;
       animation: slowFloat 5s ease-in-out infinite;
     }
@@ -320,14 +316,11 @@
       font-weight: 400;
       line-height: 1.15;
       text-align: center;
-      background: var(--gold-grad);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      filter: drop-shadow(0 1px 4px rgba(140, 107, 40, 0.12));
+      color: var(--gold);
+      text-shadow: 0 1px 2px rgba(133, 96, 29, 0.16);
       padding-bottom: 12px;
       margin-bottom: 20px;
-      border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+      border-bottom: 1px solid rgba(166, 124, 46, 0.35);
     }
 
     p {
@@ -369,7 +362,7 @@
       font-family: var(--font-script);
       font-size: 2.15rem;
       font-weight: 400;
-      color: var(--gold-dark);
+      color: var(--gold);
       line-height: 1.1;
       margin: 4px 0;
     }
@@ -450,7 +443,7 @@
       width: 22px;
       height: 22px;
       margin-bottom: 8px;
-      color: var(--gold-dark);
+      color: var(--gold-deep);
     }
 
     .meta-kicker {
@@ -473,7 +466,7 @@
       margin-top: 22px;
       background: var(--soft);
       border: 1px solid var(--line);
-      border-top: 2px solid var(--gold-mid);
+      border-top: 2px solid var(--gold-soft);
       border-radius: 16px;
       padding: 20px;
       display: flex;
@@ -485,14 +478,14 @@
       width: 40px;
       height: 40px;
       border-radius: 50%;
-      border: 1px solid var(--gold-mid);
+      border: 1px solid var(--gold-soft);
       background: var(--paper);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
       margin-top: 2px;
-      color: var(--gold-dark);
+      color: var(--gold-deep);
     }
 
     .standalone-note svg {
@@ -548,12 +541,12 @@
       height: 58px;
       margin: 0 auto 12px;
       border-radius: 50%;
-      border: 1px solid var(--gold-mid);
+      border: 1px solid var(--gold-soft);
       background: var(--paper);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--gold-dark);
+      color: var(--gold-deep);
     }
 
     .dress-icon svg {
